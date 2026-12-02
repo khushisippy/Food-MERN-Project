@@ -1,0 +1,225 @@
+.create-food-layout {
+  width: min(100%, 820px);
+  margin-top: 32px;
+}
+
+.create-food-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.75fr);
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.create-food-fields {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+}
+
+.create-food-field,
+.create-food-video {
+  display: grid;
+  gap: 9px;
+}
+
+.create-food-label {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.create-food-optional {
+  color: var(--muted);
+  font-weight: 450;
+}
+
+.create-food-field input,
+.create-food-field textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.create-food-field input {
+  height: 48px;
+  padding: 0 14px;
+}
+
+.create-food-field textarea {
+  min-height: 168px;
+  padding: 13px 14px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.create-food-field input::placeholder,
+.create-food-field textarea::placeholder {
+  color: #a1a39d;
+}
+
+.create-food-field input:focus,
+.create-food-field textarea:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.create-food-dropzone {
+  min-height: 248px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  border: 1px dashed #c9cbc3;
+  border-radius: 12px;
+  background: var(--input-bg);
+  color: var(--muted);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.create-food-dropzone:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.create-food-dropzone strong {
+  max-width: 220px;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.create-food-dropzone > span:last-child {
+  padding: 0 12px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.create-food-upload-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.create-food-upload-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.create-food-preview {
+  width: 100%;
+  height: 184px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+  background: #11120f;
+}
+
+.create-food-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.create-food-message {
+  grid-column: 1 / -1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.create-food-error {
+  background: #fff1f0;
+  color: #b42318;
+}
+
+.create-food-success {
+  background: #ecfdf3;
+  color: #067647;
+}
+
+.create-food-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.create-food-submit {
+  min-width: 170px;
+  height: 48px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.create-food-submit:hover {
+  background: var(--accent-hover);
+}
+
+.create-food-submit:active {
+  transform: translateY(1px);
+}
+
+.create-food-submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 760px) {
+  .create-food-layout {
+    margin-top: 24px;
+  }
+
+  .create-food-form {
+    grid-template-columns: 1fr;
+  }
+
+  .create-food-dropzone {
+    min-height: 220px;
+  }
+
+  .create-food-actions {
+    justify-content: stretch;
+  }
+
+  .create-food-submit {
+    width: 100%;
+  }
+}

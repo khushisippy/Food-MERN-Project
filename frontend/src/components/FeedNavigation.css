@@ -1,0 +1,63 @@
+.feed-navigation {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-height: calc(70px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(24px, 8vw, 72px);
+  padding: 10px 20px max(10px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 14, 14, 0.94);
+  color: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(16px);
+}
+
+.feed-nav-link {
+  min-width: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+.feed-nav-link:hover,
+.feed-nav-link.active {
+  color: #fff;
+}
+
+.feed-nav-link.active {
+  transform: translateY(-1px);
+}
+
+.feed-nav-link svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.feed-nav-link:nth-child(3) svg {
+  width: 25px;
+  height: 25px;
+  padding: 3px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed-nav-link {
+    transition: none;
+  }
+}
