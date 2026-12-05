@@ -306,7 +306,7 @@ input {
 .partner-layout {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 230px minmax(0, 820px);
+  grid-template-columns: 230px min(0, 820px);
   justify-content: center;
   gap: 44px;
   padding: 28px 24px 64px;
